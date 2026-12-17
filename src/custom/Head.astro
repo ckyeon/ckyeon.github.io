@@ -21,3 +21,18 @@ type Props = {
   gtag("js", new Date());
   gtag("config", "G-ESWDS3JLZB");
 </script>
+
+<!--
+  Korean line breaking. Browsers break Korean text between any two
+  syllables, so a word like "노력하고" could split across lines on a
+  phone. keep-all breaks Korean only at spaces (MDN "word-break"), and
+  break-word still splits a word that is too long for the line, so
+  nothing scrolls sideways. Plain CSS in <style is:global>, as the
+  AstroPaper wiki's KaTeX section does it from this file.
+-->
+<style is:global>
+  body {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+</style>
