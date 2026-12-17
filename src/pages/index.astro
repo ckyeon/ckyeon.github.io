@@ -38,8 +38,10 @@ const homePath = getRelativeLocaleUrl(locale, "");
        * The template ships demo copy here: "Mingalaba" and two paragraphs that
        * introduce AstroPaper and link to its README. The AstroPaper wiki has
        * no setting for this text, so it is edited in this theme file. The
-       * greeting stays a greeting, in Korean like the posts. The intro
-       * paragraph comes back when the About text is written.
+       * heading stays a greeting, as in the template, and the two paragraphs
+       * say what the site is and welcome the reader, in the About page's
+       * words.
+       * They keep the template's <p> markup and its mt-2 spacing.
        *
        * The template leaves only a space between the heading and the RSS
        * icon, and the icon's scale-125 grows into that space, so the two
@@ -66,6 +68,8 @@ const homePath = getRelativeLocaleUrl(locale, "");
         <span class="sr-only">RSS Feed</span>
       </a>
 
+      <p>좋아하는 것들을 다루고 기록하는 곳입니다.</p>
+      <p class="mt-2">방문을 환영합니다.</p>
       {
         socials.length > 0 && (
           <div class="mt-4 flex max-sm:flex-col sm:items-center">

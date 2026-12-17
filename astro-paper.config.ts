@@ -4,7 +4,7 @@ export default defineAstroPaperConfig({
   site: {
     url: "https://blog.ckyeon.com/",
     title: "Kiyeon Cho",
-    description: "A developer’s journey in code.",
+    description: "좋아하는 것들을 다루고 기록하는 곳입니다.",
     author: "Kiyeon Cho",
     profile: "https://github.com/ckyeon",
     ogImage: "default-og.jpg",
