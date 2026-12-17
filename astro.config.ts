@@ -81,7 +81,9 @@ export default defineConfig({
       provider: fontProviders.google(),
       fallbacks: ["monospace"],
       weights: [400, 700],
-      styles: ["normal", "italic"],
+      // The template asks for "italic" too, but Noto Sans KR has no italic:
+      // Astro warns about it on every build and serves only normal anyway.
+      styles: ["normal"],
       formats: ["woff", "ttf"],
     },
   ],
