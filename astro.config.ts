@@ -75,7 +75,14 @@ export default defineConfig({
     {
       // Korean coverage, as the "Issue with Non-Latin Characters" section of
       // AstroPaper's dynamic OG image doc advises. The cssVariable stays the
-      // same so og.png.ts and index.png.ts need no change.
+      // same so Layout.astro and theme.css need no change.
+      //
+      // Pages get Astro's default format, woff2, for which Google splits
+      // Noto Sans KR into about 120 unicode-range slices. A browser then
+      // downloads only the slices that hold the characters on the page. The
+      // template's ["woff", "ttf"] is there for Satori, which cannot read
+      // woff2, but with Korean it sent every visitor two whole files of about
+      // 2.9 MB each. OG images read the "--font-og" entry below instead.
       name: "Noto Sans KR",
       cssVariable: "--font-google-sans-code",
       provider: fontProviders.google(),
@@ -83,6 +90,17 @@ export default defineConfig({
       weights: [400, 700],
       // The template asks for "italic" too, but Noto Sans KR has no italic:
       // Astro warns about it on every build and serves only normal anyway.
+      styles: ["normal"],
+    },
+    {
+      // The same font in formats Satori reads, for og.png.ts and
+      // index.png.ts only. No <Font> tag renders this cssVariable, so its
+      // @font-face never reaches a page and browsers never download it
+      // (Astro docs, "<Font />" and "fontData").
+      name: "Noto Sans KR",
+      cssVariable: "--font-og",
+      provider: fontProviders.google(),
+      weights: [400, 700],
       styles: ["normal"],
       formats: ["woff", "ttf"],
     },
